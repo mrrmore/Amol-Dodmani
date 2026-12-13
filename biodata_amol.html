@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio Data – Amol Shrishail Dodmani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6e1233; --maroon-d:#4d0b23; --gold:#b98a2e; --gold-l:#e6c987;
+    --cream:#fdf8ee; --ink:#2a1a1f; --muted:#7a5d66; --line:#e7d9bd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Mukta","Segoe UI",Arial,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(circle at 20% 0%,#f6ecd6 0,transparent 45%),
+      radial-gradient(circle at 90% 100%,#f1e2c2 0,transparent 40%),#efe4cc;
+    min-height:100vh;padding:18px 12px 36px;
+  }
+  /* language switch */
+  .switch{display:flex;justify-content:center;margin-bottom:16px}
+  .switch-inner{display:inline-flex;background:#fff;border:2px solid var(--maroon);border-radius:999px;padding:3px;box-shadow:0 4px 14px rgba(110,18,51,.18)}
+  .switch button{border:0;background:transparent;font:600 15px "Mukta",sans-serif;color:var(--maroon);padding:8px 26px;border-radius:999px;cursor:pointer;transition:.2s}
+  .switch button.active{background:var(--maroon);color:#fff}
+
+  /* card */
+  .card{max-width:820px;margin:0 auto;background:var(--cream);padding:12px;border:3px solid var(--maroon);border-radius:6px;box-shadow:0 14px 40px rgba(77,11,35,.28)}
+  .inner{border:1.5px solid var(--gold);padding:30px 44px 34px;position:relative;background:
+      linear-gradient(var(--cream),var(--cream)) padding-box}
+  .inner::before,.inner::after{content:"❖";position:absolute;color:var(--gold);font-size:18px;line-height:1}
+  .inner::before{top:6px;left:9px}.inner::after{top:6px;right:9px}
+
+  /* top blessing line */
+  .top{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;margin-bottom:22px;border-bottom:1.5px solid var(--gold)}
+  .top span{font:700 14.5px "Cormorant Garamond",Georgia,serif;letter-spacing:.8px;color:var(--maroon);text-transform:uppercase}
+  body.mr .top span{font:600 16px "Mukta",sans-serif;letter-spacing:0;text-transform:none}
+
+  /* title */
+  .title{text-align:center;margin-bottom:6px}
+  .title h1{font:700 40px "Cinzel",Georgia,serif;color:var(--maroon);letter-spacing:3px}
+  body.mr .title h1{font:400 46px "Tiro Devanagari Marathi","Mukta",serif;letter-spacing:0}
+  .orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:6px 0 24px}
+  .orn::before,.orn::after{content:"";height:1.5px;width:90px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .orn::after{background:linear-gradient(270deg,transparent,var(--gold))}
+
+  /* section ribbon */
+  .ribbon{display:flex;align-items:center;gap:14px;margin:6px 0 8px}
+  .ribbon::before,.ribbon::after{content:"";flex:1;height:1.5px;background:var(--gold-l)}
+  .ribbon span{background:var(--maroon);color:#fff;font:600 17px "Mukta",sans-serif;padding:5px 26px;border-radius:999px;letter-spacing:.5px;box-shadow:0 2px 0 var(--gold)}
+
+  /* aligned info table */
+  table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:12px}
+  col.cl{width:230px}col.cc{width:30px}
+  td{padding:11px 4px;border-bottom:1px dotted var(--line);vertical-align:top;font-size:18px;line-height:1.45}
+  tr:last-child td{border-bottom:0}
+  td.l{color:var(--muted);font-weight:500}
+  td.c{color:var(--gold);font-weight:700;text-align:center}
+  td.v{font-weight:600;color:var(--ink)}
+  .v .pair{display:flex;flex-wrap:wrap;gap:4px 34px}
+  tbody tr:nth-child(odd){background:rgba(185,138,46,.06)}
+
+  @media (max-width:640px){
+    .inner{padding:24px 14px 24px}
+    .top span{font-size:11.5px}
+    .title h1{font-size:30px}body.mr .title h1{font-size:34px}
+    col.cl{width:112px}col.cc{width:16px}
+    td{font-size:15.5px;padding:9px 3px}
+    .ribbon span{font-size:15px;padding:4px 18px}
+    .orn::before,.orn::after{width:50px}
+    .v .pair{gap:2px 18px}
+  }
+  @media print{
+    body{background:#fff;padding:0}.switch{display:none}
+    .card{box-shadow:none;max-width:none;border-radius:0}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<div class="switch"><div class="switch-inner" role="group" aria-label="Language">
+  <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+  <button id="btn-mr" onclick="setLang('mr')">मराठी</button>
+</div></div>
+
+<main class="card"><div class="inner">
+  <div class="top"><span id="t1"></span><span id="t2"></span></div>
+  <div class="title"><h1 id="title"></h1></div>
+  <div class="orn">✦</div>
+  <div class="ribbon"><span id="s1"></span></div>
+  <table><colgroup><col class="cl"><col class="cc"><col></colgroup><tbody id="rows1"></tbody></table>
+  <div class="ribbon"><span id="s2"></span></div>
+  <table><colgroup><col class="cl"><col class="cc"><col></colgroup><tbody id="rows2"></tbody></table>
+</div></main>
+
+<script>
+const DATA = {
+  en: {
+    t1:"Shri Jotiba Prasanna", t2:"Shri Tuljabhavani Prasanna",
+    title:"BIO DATA", s1:"Personal Details", s2:"Family Background",
+    main:[
+      ["Name","Amol Shrishail Dodmani"],
+      ["Birth Date And Time",["25/12/2000","Firday- 08.07 Pm"]],
+      ["Height",["5”","5’"]],
+      ["Birth Place","Nidoni"],
+      ["Cast","Lingayat Mali"],
+      ["Kuldaivat","Jotiba"],
+      ["Education","B A Gradution"],
+      ["Service","Croma (Tata Enterprise) Sangli – BSH"],
+      ["Salary","30,000/-/ Per Month"],
+      ["Agree","2 Acer"]
+    ],
+    family:[
+      ["Father","Shrishail Swamling Dodmani"],
+      ["Mother","Yallavva Shrishail Dodmani"],
+      ["Brother","1 Unmarried And No Sister"],
+      ["Address","At Post – Bhose, Tal – Miraj, Dist – Sangli"],
+      ["Mobile No","9096131825 / 9579281148"]
+    ]
+  },
+  mr: {
+    t1:"श्री जोतिबा प्रसन्न", t2:"श्री तुळजाभवानी प्रसन्न",
+    title:"विवाह परिचय", s1:"वैयक्तिक माहिती", s2:"कौटुंबिक माहिती",
+    main:[
+      ["नाव","अमोल श्रीशैल दोडमणी"],
+      ["जन्मतारीख व वेळ",["२५/१२/२०००","शुक्रवार - रात्री ८:०७"]],
+      ["उंची",["५ फूट ५ इंच"]],
+      ["जन्मस्थळ","निडोणी"],
+      ["धर्म / जात","लिंगायत माळी"],
+      ["कुळदैवत","श्री जोतिबा"],
+      ["शिक्षण","बी.ए. पदवीधर"],
+      ["व्यवसाय","क्रोमा (टाटा एंटरप्राइझ), सांगली – बीएसएच"],
+      ["मासिक उत्पन्न","₹३०,००० /- प्रति महिना"],
+      ["शेती","२ एकर"]
+    ],
+    family:[
+      ["वडील","श्रीशैल स्वामलिंग दोडमणी"],
+      ["आई","यल्लव्वा श्रीशैल दोडमणी"],
+      ["भावंडे","१ अविवाहित भाऊ, बहीण नाही"],
+      ["पत्ता","पोस्ट – भोसे, ता. मिरज, जि. सांगली, महाराष्ट्र"],
+      ["मोबाईल","९०९६१३१८२५ / ९५७९२८११४८"]
+    ]
+  }
+};
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function rows(list){
+  return list.map(([l,v]) => {
+    const val = Array.isArray(v)
+      ? `<div class="pair">${v.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`
+      : esc(v);
+    return `<tr><td class="l">${esc(l)}</td><td class="c">:</td><td class="v">${val}</td></tr>`;
+  }).join("");
+}
+
+function setLang(code){
+  const d = DATA[code];
+  document.documentElement.lang = code;
+  document.body.className = code;
+  ["t1","t2","title","s1","s2"].forEach(id => document.getElementById(id).textContent = d[id]);
+  document.getElementById("rows1").innerHTML = rows(d.main);
+  document.getElementById("rows2").innerHTML = rows(d.family);
+  document.getElementById("btn-en").classList.toggle("active", code==="en");
+  document.getElementById("btn-mr").classList.toggle("active", code==="mr");
+  document.title = d.title + " – " + d.main[0][1];
+  try{ localStorage.setItem("biodata-lang", code); }catch(e){}
+}
+
+let start = "en";
+try{ start = localStorage.getItem("biodata-lang") || "en"; }catch(e){}
+setLang(DATA[start] ? start : "en");
+</script>
+</body>
+</html>
